@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Greater Silicon Valley Tech Investment, 2006-2025</title>
+    <meta name="description" content="Interactive chart and data table comparing Greater Silicon Valley venture investment in AI and selected technology sectors from 2006 through 2025.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232563eb'/%3E%3Cpath d='M14 45h36M16 40l9-12 8 7 14-18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Greater Silicon Valley venture capital</p>
+        <h1>Technology investment over 20 years</h1>
+        <p class="lede">An interactive view of AI funding alongside Internet platforms, healthcare, hardware, software, and cleantech in the San Jose-San Francisco-Oakland region.</p>
+      </div>
+      <nav aria-label="Page sections">
+        <a href="#chart">Chart</a>
+        <a href="#data">Data</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="summary-band" aria-label="Key summary">
+        <div class="metric">
+          <span class="metric-label">Period</span>
+          <strong>2006-2025</strong>
+          <span>2025 is partial-year data through Oct. 15.</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Geography</span>
+          <strong>Greater Silicon Valley</strong>
+          <span>San Jose-San Francisco-Oakland CSA.</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Important caveat</span>
+          <strong>AI overlaps sectors</strong>
+          <span>AI is not mutually exclusive with Internet, healthcare, or software.</span>
+        </div>
+      </section>
+
+      <section id="chart" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Interactive graph</p>
+            <h2>VC funding by technology category</h2>
+          </div>
+          <div class="actions">
+            <a class="button" href="data/greater_silicon_valley_20yr_sector_comparison.csv" download>Download CSV</a>
+          </div>
+        </div>
+
+        <div class="chart-layout">
+          <div class="chart-panel">
+            <canvas id="investmentChart" width="1200" height="640" aria-label="Line chart of Greater Silicon Valley venture funding by technology category from 2006 to 2025"></canvas>
+            <div id="tooltip" role="status" aria-live="polite"></div>
+          </div>
+          <aside class="controls" aria-label="Chart controls">
+            <h3>Series</h3>
+            <div id="seriesControls"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="data" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Built-in spreadsheet</p>
+            <h2>Processed data</h2>
+            <p class="section-note">Wide view: one row per year, one column per category. The downloadable CSV keeps the audit-friendly long format.</p>
+          </div>
+          <label class="filter">
+            <span>Filter rows</span>
+            <input id="tableFilter" type="search" placeholder="2025, 4.183, healthcare...">
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table id="dataTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="method" class="section two-column">
+        <div>
+          <p class="eyebrow">Methodology</p>
+          <h2>How to read the chart</h2>
+          <p>The AI and cleantech lines use Silicon Valley Indicators funding series. The Internet, healthcare, hardware, and software lines are calculated from Silicon Valley Indicators regional venture-capital totals and source-reported industry shares.</p>
+          <p>Because AI is a technology category rather than a mutually exclusive industry sector, an AI company can also be counted inside another line. The chart is best read as a scale comparison, not as a stacked market-share breakdown.</p>
+        </div>
+        <div>
+          <p class="eyebrow">Citation note</p>
+          <h2>Suggested citation</h2>
+          <p>Silicon Valley Indicators. "Venture Capital by Industry." Joint Venture Silicon Valley / Silicon Valley Institute for Regional Studies. Data from CB Insights and MoneyTree/NVCA. Accessed May 25, 2026.</p>
+        </div>
+      </section>
+
+      <section id="sources" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Sources</p>
+            <h2>Primary data source</h2>
+          </div>
+        </div>
+        <div class="source-list">
+          <article>
+            <h3>Silicon Valley Indicators: Venture Capital by Industry</h3>
+            <p>This is the source used for the 20-year chart and processed CSV. Silicon Valley Indicators identifies CB Insights and MoneyTree/NVCA as underlying data sources and defines Greater Silicon Valley as the San Jose-San Francisco-Oakland Combined Statistical Area.</p>
+            <a href="https://siliconvalleyindicators.org/data/economy/innovation-entrepreneurship/private-equity/venture-capital-by-industry/">Open source page</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Data are in USD billions. 2025 values are partial-year values through Oct. 15.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
